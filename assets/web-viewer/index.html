@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>人物特写</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #050403; overflow: hidden }
+  canvas { display: block; width: 100vw; height: 100dvh; touch-action: none; cursor: grab }
+  p { position: fixed; inset: auto 0 24px; margin: 0; text-align: center; color: #cfc6bd; font: 14px/1.6 system-ui, sans-serif; pointer-events: none }
+</style>
+<!-- three.module.js 和 three.core.js 从 node_modules/three/build/ 复制到旁边 -->
+<script type="importmap">{ "imports": { "three": "./three.module.js" } }</script>
+<canvas></canvas>
+<p hidden></p>
+<script type="module" src="./viewer.js"></script>
+</html>

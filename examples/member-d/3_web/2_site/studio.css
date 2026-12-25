@@ -1,0 +1,49 @@
+/* ---------- 成员D 和导演羊的摄影棚（hall/studio.ts + ui/studioHud.ts）。影厅界面靠 body.is-rotunda 收起，关闭键、标题沿用环形展厅的样式 ---------- */
+.studio-ui { position: fixed; inset: 0; z-index: 18; pointer-events: none; }
+.studio-ui[hidden] { display: none; }
+/* 字库里没有“员”字的粗宋体，名字用无衬线 */
+.studio-name { font-family: var(--sans); font-weight: 400; font-size: clamp(22px, 2.4vw, 34px); line-height: 1.15; letter-spacing: 0.08em; color: var(--ink); }
+.studio-ui .rotunda-head { text-shadow: 0 0 14px rgb(8 7 6 / 0.7); }
+.studio-note {
+  position: fixed; left: 50%; bottom: calc(var(--pad-b) + 8px); transform: translateX(-50%);
+  font-size: 12px; letter-spacing: 0.24em; color: var(--ink-2); white-space: nowrap;
+}
+.studio-note[hidden] { display: none; }
+.studio-ui.is-waiting .studio-note { animation: studio-wait 1.8s ease-in-out infinite; }
+@keyframes studio-wait { 50% { opacity: 0.45; } }
+/* 墨镜、表情、摸一摸：桌面在右侧居中，手机排在提示语上面 */
+.studio-acts {
+  position: fixed; right: var(--pad-r); top: 50%; transform: translateY(-50%);
+  pointer-events: auto;
+  display: grid; gap: 10px;
+}
+.studio-acts[hidden] { display: none; }
+.studio-act { min-height: 34px; padding: 7px 12px; }
+.studio-act[hidden] { display: none; }
+.studio-act i { margin-left: auto; }
+.studio-act b { min-width: 3em; text-align: right; font-family: var(--sans); letter-spacing: 0.08em; }
+.studio-touch { display: none; }
+
+/* 窄屏头顶上是名字和音乐条，矮屏头顶没有空：气泡改放在底部提示语（窄屏还有按钮）上面，像字幕 */
+@media (max-width: 700px), (max-height: 700px) {
+  body.is-studio .whisper { top: auto; bottom: calc(var(--pad-b) + 44px); left: 50%; transform: none !important; }
+  body.is-studio .whisper-text { transform: translateX(-50%); width: max-content; }
+}
+@media (max-width: 700px) {
+  body.is-studio .whisper { bottom: calc(var(--pad-b) + 108px); }
+  .studio-ui .rotunda-head { top: calc(var(--pad-t) + 56px); }
+  .studio-acts {
+    right: auto; left: 50%; top: auto; bottom: calc(var(--pad-b) + 48px); transform: translateX(-50%);
+    grid-auto-flow: column; gap: 12px; width: max-content;
+  }
+  .studio-act.rotunda-tier { min-height: 44px; gap: 10px; padding: 8px 16px; white-space: nowrap; }
+  .studio-act.rotunda-tier b { display: block; min-width: 3em; text-align: center; }
+}
+@media (hover: none) and (pointer: coarse) {
+  .studio-ui .studio-hint:not([hidden]) { display: block; }
+  .studio-mouse { display: none; }
+  .studio-touch { display: inline; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .studio-ui.is-waiting .studio-note { animation: none; }
+}

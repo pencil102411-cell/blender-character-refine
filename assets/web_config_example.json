@@ -1,0 +1,25 @@
+{
+  "说明": "复制一份改。坐标、半径都用模型自己的单位和 Blender 坐标。meshes 里 * 是默认值，单独写名字的覆盖它；不想要的写 {\"skip\": true}。",
+  "name": "hero",
+  "front": "+X",
+  "meters_per_unit": 1.33,
+  "axis": [-0.05, 0],
+  "face": [-0.02, 0, 0.387],
+  "neck": [-0.128, 0, 0.285],
+  "voxel": 0.0036,
+  "light_elevation": 28,
+  "tiers": [0.1, 0.35, 0.65, 1.0],
+  "base_tiers": 1,
+  "meshes": {
+    "*": {"tris": 3000, "texture": 512},
+    "身体": {"tris": 70000, "texture": 4096, "keep": [[-0.02, 0, 0.39, 0.09, 0.8]]},
+    "镜片": {"alpha": 0.45},
+    "看不见的内胆": {"skip": true}
+  },
+  "strands": {
+    "长发": {"count": 36000, "points": 14, "kind": "hair", "moves": true},
+    "刘海": {"count": 3000, "points": 14, "kind": "hair", "moves": true, "blend": true},
+    "皮草": {"count": 54000, "points": 5, "kind": "fur", "tidy": 0.35}
+  },
+  "guides": {"long": 172, "blend": 20}
+}
